@@ -32,7 +32,7 @@ Inspired by the Kellogg ski trip site (kelloggskitrip.com) in structure, but its
 - Spell out "Ross Ski & Snowboard Club" once near the top; RSSC after that.
 
 ## Evidence on Hand
-- Info-session deck facts: about 50 ft of snow a season, 4 resorts on the Ikon Pass, 2,191 acres; arrive CTS by 3 PM Jan 3, chartered bus at 4 PM; houses Mori C (sleeps 7, 2 bathrooms) and Whiskey Woods (sleeps 10, 5 bathrooms, tatami room); add-on prices.
+- Info-session deck facts: about 50 ft of snow a season, 4 resorts on the Ikon Pass, 2,191 acres; arrive CTS by 3 PM Jan 3, chartered bus at 4 PM; houses Mori C (sleeps 7, 2 bathrooms) and Hirafu Woods (sleeps 10, 5 bathrooms, tatami room); add-on prices.
 - No photos ship besides the cover art and trail map. No testimonials or past-trip photos exist; do not invent any.
 
 ## Product Principles
