@@ -15,6 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Big+Shoulders+Display:wght@700;900&family=Fraunces:ital,opsz,wght@1,9..144,600;1,9..144,900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@800&text=%E6%97%A5%E7%A8%8B%E7%94%B3%E8%BE%BC%E4%BA%A4%E9%80%9A%E5%AE%BF%E6%B3%8A%E5%B1%B1%E7%94%BA%E8%8D%B7%E7%89%A9%E8%B3%AA%E5%95%8F%E9%80%A3%E7%B5%A1%E7%BE%8A%E8%B9%84%E6%9C%88%E7%81%AB%E6%B0%B4%E6%9C%A8%E9%87%91%E5%9C%9F%E3%81%BE%E3%81%9F%E3%82%B2%E3%83%AC%E3%83%B3%E3%83%87%E3%81%A7&display=swap" rel="stylesheet">  <!-- Japanese accents: only these characters are downloaded; add new ones to text= -->
 <style>
   /* Two inks on black stock. Maize is the only colour; anything in between is halftone. */
   :root{
@@ -104,6 +105,14 @@
   .slab .btn{background:var(--stock);color:var(--ink)}
   .btn[aria-disabled="true"]{background:none;color:var(--bone-dim);box-shadow:inset 0 0 0 2px var(--rule);pointer-events:none}
   .btn svg{width:14px;height:14px;flex:none}
+
+  /* ---------- Japanese accents: hanko-style seals in maize, set in Shippori Mincho ---------- */
+  .seal{display:inline-block;writing-mode:vertical-rl;font:800 18px/1 "Shippori Mincho B1", "Yu Mincho", serif;letter-spacing:.12em;color:var(--ink);
+    border:2px solid var(--ink);padding:8px 6px 5px;margin-left:.45em;vertical-align:.55em;text-transform:none;transform:rotate(-4deg)}
+  .kday{font:800 .78em/1 "Shippori Mincho B1", "Yu Mincho", serif;font-style:normal;color:var(--stock);background:var(--ink);padding:3px 4px 2px;margin-left:8px;vertical-align:.12em}
+  .poster .yotei-jp{position:absolute;left:clamp(16px,3vw,40px);top:clamp(52px,9vh,90px);margin:0;writing-mode:vertical-rl;font:800 clamp(18px,2vw,26px)/1 "Shippori Mincho B1", "Yu Mincho", serif;letter-spacing:.35em;color:var(--bone)}
+  .banner-prep .poster .yotei-jp{opacity:0}
+  footer .jp{display:block;margin-top:.35em;font:800 .42em/1 "Shippori Mincho B1", "Yu Mincho", serif;letter-spacing:.2em;text-transform:none}
 
   /* ---------- Schedule ---------- */
   .legend{display:flex;gap:22px;font-size:14px;color:var(--bone-dim);margin:0 0 6px;font-weight:700}
@@ -392,6 +401,7 @@
     <svg class="ly ly-trees" viewBox="0 0 1600 700" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M-40 820 L-40 652 L1640 652 L1640 820 Z M-58 657 L-30 574 L-2 657 Z M-51 619 L-30 549 L-9 619 Z M-45 582 L-30 525 L-15 582 Z M-30 654 L-2 573 L26 654 Z M-24 618 L-2 549 L19 618 Z M-17 581 L-2 525 L12 581 Z M11 658 L24 613 L38 658 Z M14 638 L24 600 L35 638 Z M17 618 L24 587 L31 618 Z M37 655 L51 608 L66 655 Z M41 634 L51 594 L62 634 Z M44 612 L51 580 L59 612 Z M71 654 L83 615 L94 654 Z M74 636 L83 604 L91 636 Z M77 619 L83 592 L88 619 Z M85 657 L107 579 L129 657 Z M90 622 L107 557 L124 622 Z M95 587 L107 534 L118 587 Z M116 658 L133 607 L151 658 Z M120 635 L133 592 L147 635 Z M124 612 L133 577 L143 612 Z M138 655 L152 618 L165 655 Z M142 638 L152 607 L162 638 Z M145 621 L152 596 L159 621 Z M155 658 L169 614 L182 658 Z M159 638 L169 601 L179 638 Z M162 618 L169 588 L176 618 Z M183 659 L197 618 L210 659 Z M186 640 L197 606 L207 640 Z M190 622 L197 594 L204 622 Z M205 661 L230 578 L255 661 Z M211 623 L230 554 L249 623 Z M217 586 L230 530 L243 586 Z M245 661 L259 618 L273 661 Z M248 642 L259 605 L269 642 Z M252 622 L259 593 L266 622 Z M269 654 L284 609 L299 654 Z M272 634 L284 596 L295 634 Z M276 614 L284 584 L292 614 Z M287 655 L308 581 L329 655 Z M292 621 L308 559 L324 621 Z M297 588 L308 538 L319 588 Z M305 658 L328 592 L350 658 Z M311 628 L328 573 L344 628 Z M316 598 L328 553 L339 598 Z M339 658 L352 619 L366 658 Z M342 640 L352 608 L363 640 Z M345 623 L352 597 L359 623 Z M369 661 L378 636 L387 661 Z M372 650 L378 629 L385 650 Z M374 639 L378 622 L383 639 Z M383 654 L397 611 L411 654 Z M387 635 L397 599 L408 635 Z M390 615 L397 587 L404 615 Z M412 658 L426 612 L440 658 Z M415 637 L426 599 L436 637 Z M419 616 L426 585 L433 616 Z M423 657 L443 595 L463 657 Z M428 629 L443 577 L458 629 Z M433 601 L443 559 L453 601 Z M450 658 L459 628 L469 658 Z M452 645 L459 620 L467 645 Z M454 631 L459 611 L465 631 Z M467 655 L483 595 L500 655 Z M471 628 L483 578 L496 628 Z M475 601 L483 560 L492 601 Z M497 655 L506 626 L516 655 Z M499 642 L506 617 L514 642 Z M502 629 L506 609 L511 629 Z M513 658 L527 618 L541 658 Z M516 640 L527 606 L538 640 Z M520 622 L527 595 L534 622 Z M533 654 L548 605 L563 654 Z M537 632 L548 591 L559 632 Z M540 610 L548 577 L555 610 Z M563 654 L580 605 L597 654 Z M567 632 L580 591 L593 632 Z M571 610 L580 577 L589 610 Z M602 660 L612 630 L622 660 Z M605 647 L612 622 L619 647 Z M607 633 L612 613 L617 633 Z M622 660 L637 610 L653 660 Z M625 638 L637 596 L649 638 Z M629 615 L637 582 L645 615 Z M648 659 L658 629 L667 659 Z M651 646 L658 620 L665 646 Z M653 632 L658 612 L663 632 Z M661 661 L677 612 L694 661 Z M665 638 L677 597 L690 638 Z M669 616 L677 583 L686 616 Z M692 654 L707 602 L723 654 Z M695 630 L707 586 L719 630 Z M699 607 L707 571 L716 607 Z M715 656 L728 615 L741 656 Z M718 637 L728 602 L738 637 Z M721 619 L728 590 L735 619 Z M745 662 L757 622 L770 662 Z M748 644 L757 611 L767 644 Z M751 626 L757 599 L764 626 Z M769 655 L781 616 L794 655 Z M772 638 L781 604 L791 638 Z M775 620 L781 593 L788 620 Z M788 653 L804 607 L819 653 Z M792 632 L804 593 L815 632 Z M796 611 L804 579 L812 611 Z M824 659 L836 618 L849 659 Z M827 641 L836 606 L846 641 Z M830 622 L836 595 L843 622 Z M837 653 L856 599 L875 653 Z M841 629 L856 584 L870 629 Z M846 605 L856 568 L866 605 Z M855 659 L873 597 L892 659 Z M859 631 L873 579 L887 631 Z M864 603 L873 562 L883 603 Z M890 661 L904 622 L917 661 Z M893 643 L904 611 L914 643 Z M897 626 L904 599 L910 626 Z M913 658 L925 620 L937 658 Z M916 641 L925 609 L934 641 Z M919 623 L925 597 L931 623 Z M935 661 L949 622 L962 661 Z M939 643 L949 610 L959 643 Z M942 625 L949 599 L956 625 Z M971 657 L978 633 L985 657 Z M972 646 L978 626 L983 646 Z M974 635 L978 618 L981 635 Z M997 658 L1006 632 L1014 658 Z M999 646 L1006 624 L1012 646 Z M1001 635 L1006 617 L1010 635 Z M1020 657 L1038 601 L1055 657 Z M1024 632 L1038 585 L1051 632 Z M1029 607 L1038 569 L1047 607 Z M1061 658 L1068 631 L1076 658 Z M1063 646 L1068 623 L1074 646 Z M1064 634 L1068 616 L1072 634 Z M1077 654 L1087 621 L1098 654 Z M1079 639 L1087 612 L1096 639 Z M1082 625 L1087 602 L1093 625 Z M1105 656 L1114 630 L1123 656 Z M1107 644 L1114 622 L1121 644 Z M1110 632 L1114 614 L1119 632 Z M1141 661 L1148 637 L1155 661 Z M1143 650 L1148 631 L1154 650 Z M1144 640 L1148 624 L1152 640 Z M1158 657 L1176 602 L1195 657 Z M1162 632 L1176 586 L1191 632 Z M1167 607 L1176 569 L1186 607 Z M1189 658 L1210 599 L1231 658 Z M1194 631 L1210 581 L1226 631 Z M1199 604 L1210 564 L1221 604 Z M1216 657 L1235 598 L1254 657 Z M1221 630 L1235 581 L1249 630 Z M1225 604 L1235 564 L1245 604 Z M1248 658 L1268 594 L1288 658 Z M1253 629 L1268 576 L1283 629 Z M1258 600 L1268 558 L1278 600 Z M1272 660 L1297 588 L1322 660 Z M1278 628 L1297 567 L1316 628 Z M1284 595 L1297 545 L1310 595 Z M1302 655 L1329 575 L1357 655 Z M1308 619 L1329 552 L1351 619 Z M1315 583 L1329 529 L1344 583 Z M1331 657 L1356 577 L1380 657 Z M1337 621 L1356 554 L1374 621 Z M1343 585 L1356 530 L1369 585 Z M1369 658 L1387 607 L1405 658 Z M1373 635 L1387 592 L1400 635 Z M1377 612 L1387 577 L1396 612 Z M1383 662 L1406 592 L1428 662 Z M1389 630 L1406 572 L1422 630 Z M1394 599 L1406 551 L1417 599 Z M1425 662 L1439 617 L1454 662 Z M1428 641 L1439 603 L1450 641 Z M1432 621 L1439 590 L1447 621 Z M1443 660 L1471 572 L1498 660 Z M1450 620 L1471 546 L1492 620 Z M1457 580 L1471 521 L1485 580 Z M1473 653 L1494 590 L1514 653 Z M1478 625 L1494 572 L1509 625 Z M1483 597 L1494 554 L1504 597 Z M1499 653 L1519 586 L1538 653 Z M1504 623 L1519 566 L1533 623 Z M1508 592 L1519 547 L1529 592 Z M1517 658 L1535 603 L1552 658 Z M1521 633 L1535 586 L1548 633 Z M1525 608 L1535 570 L1544 608 Z M1538 662 L1567 572 L1595 662 Z M1545 621 L1567 546 L1588 621 Z M1552 580 L1567 520 L1581 580 Z M1562 655 L1585 576 L1609 655 Z M1567 619 L1585 553 L1603 619 Z M1573 584 L1585 530 L1598 584 Z M1594 655 L1607 617 L1619 655 Z M1597 638 L1607 607 L1616 638 Z M1600 621 L1607 596 L1613 621 Z M1597 657 L1628 566 L1660 657 Z M1605 616 L1628 540 L1652 616 Z M1612 575 L1628 514 L1645 575 Z" fill="#0e0d0b"/></svg>
     <svg class="reg reg-l" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6"/><path d="M12 0v24M0 12h24"/></svg>
     <svg class="reg reg-r" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6"/><path d="M12 0v24M0 12h24"/></svg>
+    <p class="yotei-jp" lang="ja" aria-hidden="true">羊蹄山</p>
     <p class="ptitle" aria-hidden="true"><span class="w"><span class="c">N</span><span class="c">i</span><span class="c">s</span><span class="c">e</span><span class="c">k</span><span class="c">o</span></span><span class="w"><span class="c">2</span><span class="c">0</span><span class="c">2</span><span class="c">7</span></span><span class="sub">Powder Pilgrimage</span></p>
   </div>
   <div class="slab">
@@ -427,7 +437,7 @@
 <main id="main" class="wrap">
 
   <section id="schedule">
-    <h2>Day by day</h2>
+    <h2>Day by day<span class="seal" lang="ja" aria-hidden="true">日程</span></h2>
     <p class="sub">Yellow items are included. Outlined ones are optional and need a <a href="#signups">sign-up</a>.</p>
     <div class="legend"><span><i class="inc"></i>Included</span><span><i class="opt"></i>Optional</span></div>
     <div class="sched">
@@ -438,7 +448,7 @@
   </section>
 
   <section id="signups">
-    <h2>Sign-ups</h2>
+    <h2>Sign-ups<span class="seal" lang="ja" aria-hidden="true">申込</span></h2>
     <p class="sub">Both are in one Google Sheet. First come, first served.</p>
     <div class="two">
       <div class="block">
@@ -473,7 +483,7 @@
   </section>
 
   <section id="travel">
-    <h2>Getting there</h2>
+    <h2>Getting there<span class="seal" lang="ja" aria-hidden="true">交通</span></h2>
     <p class="sub">Book your flight into New Chitose (CTS), outside Sapporo. From there it's a bus ride into the mountains.</p>
     <div class="stamp">
       <b>Land at CTS by 3 PM, Sunday Jan 3</b>
@@ -489,7 +499,7 @@
   </section>
 
   <section id="housing">
-    <h2>Where we're sleeping</h2>
+    <h2>Where we're sleeping<span class="seal" lang="ja" aria-hidden="true">宿泊</span></h2>
     <p class="sub">Two townhouses from Niseko Central in Lower Hirafu, about 15 minutes' walk from the nearest lift (the Ace Family Quad).</p>
     <div class="houses">
       <article>
@@ -509,7 +519,7 @@
   </section>
 
   <section id="mountain">
-    <h2>The mountain</h2>
+    <h2>The mountain<span class="seal" lang="ja" aria-hidden="true">山</span></h2>
     <p class="sub measure">Siberian air crosses the Sea of Japan and drops some of the lightest, driest snow anywhere on Hokkaido, about 50 feet a season. Niseko United is four resorts and 2,191 acres on the Ikon Pass, and January is the deepest month.</p>
     <ul class="list">
       <li><b>The four resorts</b><span class="t">Grand Hirafu (right above the houses), Hanazono, Niseko Village and Annupuri, linked over the top.</span></li>
@@ -522,7 +532,7 @@
   </section>
 
   <section id="town">
-    <h2>Around Hirafu</h2>
+    <h2>Around Hirafu<span class="seal" lang="ja" aria-hidden="true">町</span></h2>
     <p class="sub">Tap a pin or a name for directions.</p>
     <h3>Getting around</h3>
     <ul class="list getting-around">
@@ -543,7 +553,7 @@
   </section>
 
   <section id="packing">
-    <h2>Packing list</h2>
+    <h2>Packing list<span class="seal" lang="ja" aria-hidden="true">荷物</span></h2>
     <p class="sub">Tick things off as you pack. Your ticks save on this phone.</p>
     <div class="progress" aria-hidden="true"><div id="pbar"></div></div>
     <p class="ptext"><span id="ptext">0 packed</span> · <button class="linkbtn" id="preset" type="button">Start over</button></p>
@@ -551,7 +561,7 @@
   </section>
 
   <section id="faqs">
-    <h2>FAQ</h2>
+    <h2>FAQ<span class="seal" lang="ja" aria-hidden="true">質問</span></h2>
     <p class="sub">Not answered here? Ask in the WhatsApp group.</p>
     <div class="faq">
       <details><summary>Which airport do I fly into?</summary><div class="a"><p>New Chitose (CTS), outside Sapporo. Land by 3 PM on Sunday Jan 3 to make the 4 PM charter bus.</p></div></details>
@@ -567,7 +577,7 @@
   </section>
 
   <section id="contacts">
-    <h2>Contacts</h2>
+    <h2>Contacts<span class="seal" lang="ja" aria-hidden="true">連絡</span></h2>
     <p class="sub">Questions, plan changes or a problem on the trip? Message Mike in the trip WhatsApp group.</p>
     <div class="emergency">
       <b>Emergency in Japan</b>
@@ -579,7 +589,7 @@
 
 <footer>
   <div class="wrap">
-    <p class="big">See you on the lift.</p>
+    <p class="big">See you on the lift.<span class="jp" lang="ja" aria-hidden="true">またゲレンデで</span></p>
     <p>Ross Ski &amp; Snowboard Club · Niseko, Hokkaido · January 3–9, 2027</p>
   </div>
 </footer>
@@ -836,7 +846,7 @@ const hasPlan = d => [d.morning, d.afternoon, d.evening].some(x => x && x.length
 $("days").innerHTML = SCHEDULE.map((d, i) => `
   <article class="day${hasPlan(d) ? "" : " empty"}" id="day-${d.day}">
     <div class="dhead"><span class="dnum">${d.day}</span>
-      <span class="dmeta"><b>${d.name}</b><span>${fmt(d.date)}</span></span>${hasPlan(d) ? "" : '<span class="dsoon">Plan TBA</span>'}${i === todayIdx ? '<span class="today-tag">TODAY</span>' : ""}</div>
+      <span class="dmeta"><b>${d.name}<i class="kday" lang="ja" aria-hidden="true">${"日月火水木金土"[new Date(d.date + "T12:00:00Z").getUTCDay()]}</i></b><span>${fmt(d.date)}</span></span>${hasPlan(d) ? "" : '<span class="dsoon">Plan TBA</span>'}${i === todayIdx ? '<span class="today-tag">TODAY</span>' : ""}</div>
     ${d.title ? `<h3 class="dtitle">${esc(d.title)}</h3>` : ""}
     ${hasPlan(d)
       ? slot("Morning", d.morning) + slot("Afternoon", d.afternoon) + slot("Evening", d.evening) + afterDark(d.afterDark)
@@ -1167,7 +1177,7 @@ onScroll();
   if (!poster || !window.gsap || !root.classList.contains("banner-prep")) return ready();
   const L = s => poster.querySelector(s);
   const sky = L(".ly-sky"), sun = L(".ly-sun"), yotei = L(".ly-yotei"), ridge = L(".ly-ridge"), trees = L(".ly-trees");
-  const title = L(".ptitle"), chars = poster.querySelectorAll(".ptitle .c"), sub = L(".ptitle .sub"), regs = poster.querySelectorAll(".reg");
+  const title = L(".ptitle"), chars = poster.querySelectorAll(".ptitle .c"), sub = L(".ptitle .sub"), regs = poster.querySelectorAll(".reg"), jp = L(".yotei-jp");
 
   // Starting state, set before the prep class comes off so nothing flashes
   gsap.set(sky, { opacity: 0 });
@@ -1178,6 +1188,7 @@ onScroll();
   gsap.set(regs, { opacity: 0, scale: .4 });
   gsap.set(chars, { yPercent: 118, rotation: 9, transformOrigin: "0% 100%" });
   gsap.set(sub, { opacity: 0, y: 12 });
+  if (jp) gsap.set(jp, { opacity: 0, y: 16 });
   ready();
 
   // Odometer: each digit column spins one full turn, then lands, rightmost digit last
@@ -1197,7 +1208,8 @@ onScroll();
     .to(trees, { y: 0, opacity: 1 }, .6)
     .to(regs, { rotation: 90, duration: .32, ease: "power4.inOut" }, 1.4)
     .to(chars, { yPercent: 0, rotation: 0, duration: 1, stagger: { each: .045, ease: "sine.in" } }, 1.0)
-    .to(sub, { opacity: .95, y: 0, duration: .7 }, 1.5);
+    .to(sub, { opacity: .95, y: 0, duration: .7 }, 1.5)
+    .to(jp || {}, jp ? { opacity: 1, y: 0, duration: .8 } : {}, 1.3);
   cols.forEach(([s, d], i) => {
     const rows = 11 + +d;
     print.fromTo(s, { yPercent: 0 }, { yPercent: -100 * (rows - 1) / rows, duration: 1.3 + .3 * i, ease: "power3.out" }, 1.2);
