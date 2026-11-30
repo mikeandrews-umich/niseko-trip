@@ -83,7 +83,7 @@ If you open the folder in Claude Code, point it at this file first ("read HANDOF
       anyone else's repo from claiming it.
 - [x] Schedule filled in for all 7 days, with an "After dark" panel on days 1 to 6.
 - [x] Schedule TBAs all filled in (last one: Blo*Blo après at 3 PM, Tue Jan 5).
-- [ ] Sign-up deadlines in the `EDIT HERE` block.
+- [x] Sign-up deadlines: add-ons Fri Dec 11, dinners Fri Dec 18 (`LINKS` in the `EDIT HERE` block).
 - Contacts point to the trip WhatsApp group on purpose: no names, emails or phone numbers on the public page.
 
 ## Recent history
