@@ -62,7 +62,8 @@ If you open the folder in Claude Code, point it at this file first ("read HANDOF
 - `html { scroll-behavior: smooth }`: in scripts or devtools use `scrollTo({top, behavior: "instant"})`.
 - Sign-ups point at the public sign-up Google Sheet (Optional Events and Dinners tabs). The organizers'
   private planning workbook must never be linked from the site.
-- No house addresses or phone numbers go on the public page.
+- No phone numbers on the public page, and no street addresses written out. The two houses are pinned on the
+  town map (Mike chose this, 2026-11-29), so their locations are visible to anyone with the link.
 
 ## Domain
 

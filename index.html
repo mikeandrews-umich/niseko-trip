@@ -228,6 +228,10 @@
   .pin.drink{background:var(--stock);box-shadow:inset 0 0 0 3px var(--ink)}
   .pin.shop{background:var(--bone);box-shadow:0 0 0 2px var(--stock),0 0 0 3px var(--bone)}
   .pin.see{background:var(--stock);box-shadow:inset 0 0 0 3px var(--bone)}
+  .pin-home{display:inline-block;width:16px;height:16px;vertical-align:-2px;margin-right:6px}
+  .pin-home svg{display:block;width:100%;height:100%}
+  .home-pin{background:none;border:0}
+  .home-pin svg{display:block;width:30px;height:30px;filter:drop-shadow(0 0 2px #0e0d0b)}
   .spotmap-views{display:flex;gap:0}
   .spotmap-views button{font:700 13px var(--text);letter-spacing:.08em;text-transform:uppercase;padding:8px 14px;background:transparent;color:var(--ink);border:2px solid var(--ink);cursor:pointer}
   .spotmap-views button+button{border-left:0}
@@ -530,7 +534,7 @@
     <div class="spotmap-wrap">
       <div id="spotmap" class="spotmap" role="region" aria-label="Map of the spots listed below"><p class="spotmap-msg">Loading the map…</p></div>
       <div class="spotmap-bar">
-        <div class="pin-legend"><span><i class="pin plan"></i>On the trip plan</span><span><i class="pin drink"></i>Food and drink</span><span><i class="pin shop"></i>Stores, ATMs, buses</span><span><i class="pin see"></i>Soak and see</span></div>
+        <div class="pin-legend"><span><i class="pin-home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 1.5 11.5h3V21h5.5v-6h4v6h5.5v-9.5h3Z" fill="#ffc72c" stroke="#0e0d0b" stroke-width="1.6" stroke-linejoin="round"/></svg></i>Our houses</span><span><i class="pin plan"></i>On the trip plan</span><span><i class="pin drink"></i>Food and drink</span><span><i class="pin shop"></i>Stores, ATMs, buses</span><span><i class="pin see"></i>Soak and see</span></div>
         <div class="spotmap-views" role="group" aria-label="Map view"><button type="button" data-view="hirafu" aria-pressed="true">Hirafu</button><button type="button" data-view="area" aria-pressed="false">Whole area</button></div>
       </div>
     </div>
@@ -728,11 +732,14 @@ const SCHEDULE = [
 ];
 
 // Around Hirafu: spots shown in the lists and on the map.
-//   group: "plan" | "dinners" | "hirafu" | "kutchan" | "trip"
-//   kind (pin colour): "plan" (on the trip plan) | "drink" (food and drink) | "shop" (stores, ATMs, buses) | "see" (onsen and sights)
+//   group: "home" | "plan" | "dinners" | "hirafu" | "kutchan" | "trip"
+//   kind (pin): "home" (house icon) | "plan" (on the trip plan) | "drink" (food and drink) | "shop" (stores, ATMs, buses) | "see" (onsen and sights)
 //   lat / lon place the pin (copy them from Google Maps: right-click a spot, click the numbers). Leave them out to list a spot without a pin.
 //   map (optional): text for the Google Maps link, or a full https:// Maps link; defaults to the name plus "Niseko".
 const SPOTS = [
+  // The two houses (positions from the Niseko Central listings)
+  { group: "home", kind: "home", name: "Mori C", type: "Our house · sleeps 7", note: "Home base. Tap Google Maps for walking directions back.", lat: 42.85685, lon: 140.70984, map: "https://www.google.com/maps/search/?api=1&query=42.85685,140.70984" },
+  { group: "home", kind: "home", name: "Hirafu Woods", type: "Our house · sleeps 10", note: "Home base. Tap Google Maps for walking directions back.", lat: 42.85693, lon: 140.71115, map: "https://www.google.com/maps/search/?api=1&query=42.85693,140.71115" },
   // Included meals, après and after-dark meetups (keep in step with SCHEDULE)
   { group: "plan", kind: "plan", name: "Mūsu", type: "Optional · pre-dinner drinks, Mon 7:30 PM", note: "Upstairs in Odin Place, a short walk from the welcome dinner.", lat: 42.85892, lon: 140.70475, map: "Musu Bar Bistro, Niseko" },
   { group: "plan", kind: "plan", name: "Izakaya Wa-R", type: "Included · welcome dinner, Mon 8:30 PM", note: "Whole group. Hokkaido seafood and izakaya classics.", lat: 42.85816, lon: 140.70554, map: "Izakaya Wa-R, Niseko" },
@@ -903,18 +910,19 @@ updatePack();
 
 // Around Hirafu: spot lists, then the dark map (Leaflet + OpenStreetMap tiles, inked dark in CSS), loaded only when you get near it
 const gmaps = sp => /^https:\/\//.test(sp.map || "") ? sp.map : "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(sp.map || sp.name + ", Niseko");
-const SPOT_GROUPS = [["plan", "Trip meals, après and nights"], ["dinners", "Small-group dinners"], ["hirafu", "In Hirafu"], ["kutchan", "Kutchan town"], ["trip", "Worth a trip"]];
+const SPOT_GROUPS = [["home", "The houses"], ["plan", "Trip meals, après and nights"], ["dinners", "Small-group dinners"], ["hirafu", "In Hirafu"], ["kutchan", "Kutchan town"], ["trip", "Worth a trip"]];
 $("spots").innerHTML = SPOT_GROUPS.map(([g, label]) => `<div><h3>${label}</h3><ul class="list">${
-  SPOTS.map((sp, i) => sp.group !== g ? "" : `<li><button type="button" class="spot-go" data-i="${i}">${esc(sp.name)}</button><span class="where"><i class="pin ${sp.kind}"></i>${esc(sp.type)}.</span> <span class="t">${esc(sp.note)} <a href="${gmaps(sp)}" target="_blank" rel="noopener">Google Maps</a></span></li>`).join("")
+  SPOTS.map((sp, i) => sp.group !== g ? "" : `<li><button type="button" class="spot-go" data-i="${i}">${esc(sp.name)}</button><span class="where">${sp.kind === "home" ? '<i class="pin-home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 1.5 11.5h3V21h5.5v-6h4v6h5.5v-9.5h3Z" fill="#ffc72c" stroke="#0e0d0b" stroke-width="1.6" stroke-linejoin="round"/></svg></i>' : `<i class="pin ${sp.kind}"></i>`}${esc(sp.type)}.</span> <span class="t">${esc(sp.note)} <a href="${gmaps(sp)}" target="_blank" rel="noopener">Google Maps</a></span></li>`).join("")
 }</ul></div>`).join("");
 (() => {
   const el = $("spotmap"), views = [...document.querySelectorAll(".spotmap-views button")];
   let map = null, markers = [], wantView = "hirafu", focusI = null;
   const PIN = { plan: { fillColor: "#ffc72c", color: "#0e0d0b" }, drink: { fillColor: "#0e0d0b", color: "#ffc72c" }, shop: { fillColor: "#efe6c8", color: "#0e0d0b" }, see: { fillColor: "#0e0d0b", color: "#efe6c8" } };
   const pinned = SPOTS.filter(sp => sp.lat != null);
+  const HOME_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 1.5 11.5h3V21h5.5v-6h4v6h5.5v-9.5h3Z" fill="#ffc72c" stroke="#0e0d0b" stroke-width="1.6" stroke-linejoin="round"/></svg>';
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   // "Hirafu" frames the walkable village (everything west of the 7-Eleven); "Whole area" adds Kutchan and the day trips
-  const boundsFor = v => L.latLngBounds(pinned.filter(sp => v === "area" || (["plan", "dinners", "hirafu"].includes(sp.group) && sp.lon < 140.715)).map(sp => [sp.lat, sp.lon]));
+  const boundsFor = v => L.latLngBounds(pinned.filter(sp => v === "area" || (["home", "plan", "dinners", "hirafu"].includes(sp.group) && sp.lon < 140.715)).map(sp => [sp.lat, sp.lon]));
   const show = v => {
     wantView = v; views.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.view === v)));
     if (map) map.flyToBounds(boundsFor(v), { padding: [28, 28], maxZoom: 17, duration: still ? 0 : .8 });
@@ -936,7 +944,10 @@ $("spots").innerHTML = SPOT_GROUPS.map(([g, label]) => `<div><h3>${label}</h3><u
       maxZoom: 19,
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
     }).addTo(map);
-    markers = SPOTS.map(sp => sp.lat == null ? null : L.circleMarker([sp.lat, sp.lon], { radius: sp.kind === "plan" ? 9 : 8, weight: 3, fillOpacity: 1, ...PIN[sp.kind] })
+    const homeIcon = L.divIcon({ className: "home-pin", html: HOME_SVG, iconSize: [30, 30], iconAnchor: [15, 26], popupAnchor: [0, -24] });
+    markers = SPOTS.map(sp => sp.lat == null ? null : (sp.kind === "home"
+      ? L.marker([sp.lat, sp.lon], { icon: homeIcon, zIndexOffset: 1000, keyboard: true, title: sp.name })
+      : L.circleMarker([sp.lat, sp.lon], { radius: sp.kind === "plan" ? 9 : 8, weight: 3, fillOpacity: 1, ...PIN[sp.kind] }))
       .bindPopup(`<b>${esc(sp.name)}</b><span>${esc(sp.type)}</span><a href="${gmaps(sp)}" target="_blank" rel="noopener">Open in Google Maps</a>`)
       .addTo(map));
     if (focusI !== null) focus(focusI);

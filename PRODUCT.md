@@ -23,7 +23,7 @@ Inspired by the Kellogg ski trip site (kelloggskitrip.com) in structure, but its
 ## Capabilities and Constraints
 - Must keep: the full-screen "Powder Pilgrimage" intro banner, the falling snow, the day-by-day schedule that tracks scroll progress, and the packing checklist that saves on the device.
 - Schedule details, contacts, meeting point and room assignments are still TBA placeholders.
-- Public page: no house addresses or phone numbers.
+- Public page: no phone numbers or written-out house addresses. The two houses are pinned on the town map by choice.
 
 ## Brand Commitments
 - Black and yellow (maize) palette, from the club's info-session deck. User confirmed they like it.
