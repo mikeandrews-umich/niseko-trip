@@ -33,6 +33,12 @@ typography:
     fontStyle: "italic"
     lineHeight: 0.86
     letterSpacing: "-0.02em"
+  accent-jp:
+    fontFamily: "\"Shippori Mincho B1\", \"Yu Mincho\", serif"
+    fontSize: "18px"
+    fontWeight: 800
+    lineHeight: 1
+    letterSpacing: "0.12em"
   body:
     fontFamily: "\"Atkinson Hyperlegible\", system-ui, -apple-system, \"Segoe UI\", sans-serif"
     fontSize: "17px"
@@ -142,6 +148,7 @@ One ink, one stock, and the stock showing through.
 **Display Font:** Big Shoulders Display 900 (with Arial Narrow, sans-serif)
 **Body Font:** Atkinson Hyperlegible 400/700 (with system-ui, -apple-system, Segoe UI, sans-serif)
 **Intro Lettering:** Fraunces italic 900/600 (with Georgia, serif), on the wave intro only
+**Japanese Accents:** Shippori Mincho B1 800 (with Yu Mincho, serif), for the kanji seals and labels only
 
 **Character:** A tall condensed poster face set in uppercase does the shouting; a sturdy, legibility-first humanist sans does the explaining, readable on a phone outdoors. Tabular figures are on page-wide so times, prices and counts align.
 
