@@ -64,6 +64,8 @@ If you open the folder in Claude Code, point it at this file first ("read HANDOF
   private planning workbook must never be linked from the site.
 - No phone numbers on the public page, and no street addresses written out. The two houses are pinned on the
   town map (Mike chose this, 2026-11-29), so their locations are visible to anyone with the link.
+- The page has `<meta name="robots" content="noindex, nofollow">` so search engines leave it out. Don't add a
+  robots.txt that blocks crawling: crawlers then never see the noindex tag.
 
 ## Domain
 
